@@ -1,11 +1,8 @@
 package storage;
 
-import model.ComfortTaxi;
 import model.Location;
-import model.StandardTaxi;
 import model.Taxi;
-import model.VanTaxi;
-
+import model.TaxiFactory;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -65,18 +62,7 @@ public class FleetFile {
         if (parts.length != 5) {
             throw new IllegalArgumentException("expected 5 fields, found " + parts.length);
         }
-        String type = parts[0].trim();
-        String id = parts[1].trim();
-        String driver = parts[2].trim();
         Location position = new Location(Integer.parseInt(parts[3].trim()), Integer.parseInt(parts[4].trim()));
-
-        if (type.equals(Taxi.STANDARD)) {
-            return new StandardTaxi(id, driver, position);
-        } else if (type.equals(Taxi.COMFORT)) {
-            return new ComfortTaxi(id, driver, position);
-        } else if (type.equals(Taxi.VAN)) {
-            return new VanTaxi(id, driver, position);
-        }
-        throw new IllegalArgumentException("unknown taxi type " + type);
+        return TaxiFactory.create(parts[0].trim(), parts[1].trim(), parts[2].trim(), position);
     }
 }
