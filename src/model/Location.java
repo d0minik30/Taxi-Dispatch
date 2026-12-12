@@ -1,17 +1,11 @@
 package model;
 
-/**
- * A point on the city grid. Coordinates go from 0 to MAX_COORDINATE.
- */
 public class Location {
     public static final int MAX_COORDINATE = 20;
 
     private final int x;
     private final int y;
 
-    /**
-     * @throws IllegalArgumentException if x or y is outside the grid
-     */
     public Location(int x, int y) {
         if (x < 0 || x > MAX_COORDINATE || y < 0 || y > MAX_COORDINATE) {
             throw new IllegalArgumentException(
@@ -29,9 +23,7 @@ public class Location {
         return y;
     }
 
-    /**
-     * Manhattan distance: taxis drive along city blocks, no diagonals.
-     */
+    // Manhattan distance: taxis drive along streets, not diagonally
     public int distanceTo(Location other) {
         return Math.abs(x - other.x) + Math.abs(y - other.y);
     }
