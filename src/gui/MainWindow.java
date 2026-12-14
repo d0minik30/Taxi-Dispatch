@@ -285,7 +285,7 @@ public class MainWindow extends JFrame {
         }
         StringBuilder report = new StringBuilder();
         for (Map.Entry<String, Double> entry : revenue.entrySet()) {
-            report.append(String.format("%-6s %10.2f RON%n", entry.getKey(), entry.getValue()));
+            report.append(entry.getKey() + ": " + String.format("%.2f", entry.getValue()) + " RON\n");
         }
         report.append(String.format("%nTotal  %10.2f RON", dispatcher.getTotalRevenue()));
         showTextReport("Revenue per taxi", report.toString());
