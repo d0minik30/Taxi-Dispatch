@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="Taxi Dispatch:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/Taxi_Dispatch_jar</output-path>
+    <root id="archive" name="Taxi Dispatch.jar">
+      <element id="module-output" name="Taxi Dispatch" />
+    </root>
+  </artifact>
+</component>
