@@ -36,7 +36,7 @@ import java.util.List;
 import java.util.Map;
 
 public class MainWindow extends JFrame {
-    private static final String FLEET_FILE = "fleet.txt";
+    private static final String FLEET_FILE = FleetFile.DEFAULT_FILE;
 
     private final Dispatcher dispatcher;
     private final JTextArea taxiArea = createTextArea();
@@ -287,7 +287,7 @@ public class MainWindow extends JFrame {
         for (Map.Entry<String, Double> entry : revenue.entrySet()) {
             report.append(entry.getKey() + ": " + String.format("%.2f", entry.getValue()) + " RON\n");
         }
-        report.append(String.format("%nTotal  %10.2f RON", dispatcher.getTotalRevenue()));
+        report.append("\nTotal: " + String.format("%.2f", dispatcher.getTotalRevenue()) + " RON");
         showTextReport("Revenue per taxi", report.toString());
     }
 

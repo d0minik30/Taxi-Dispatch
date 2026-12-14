@@ -16,9 +16,7 @@ import java.util.Set;
 
 public class FleetFile {
     private static final String SEPARATOR = ";";
-
-    private FleetFile() {
-    }
+    public static final String DEFAULT_FILE = "fleet.txt";
 
     // one taxi per line: type;id;driver;x;y
     public static void save(List<Taxi> taxis, File file) throws IOException {

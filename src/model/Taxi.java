@@ -11,7 +11,7 @@ public abstract class Taxi {
     private boolean available;
     private int completedRides;
 
-    protected Taxi(String id, String driverName, Location position) {
+    Taxi(String id, String driverName, Location position) {
         this.id = id;
         this.driverName = driverName;
         this.position = position;

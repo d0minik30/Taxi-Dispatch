@@ -34,6 +34,9 @@ public class ComfortTaxi extends Taxi {
     @Override
     public double calculateFare(int distance) {
         double fare = super.calculateFare(distance);
-        return Math.max(fare, MINIMUM_FARE);
+        if (fare < MINIMUM_FARE) {
+            fare = MINIMUM_FARE;
+        }
+        return fare;
     }
 }
